@@ -50,6 +50,8 @@ configs, nested `AGENTS.md` files, or release automation.
 
 ## Tracked Files Overview
 
+- `.versionrc.cjs`: selects sections for generated release notes.
+
 - `.github/workflows/docs.yml`: GitHub Pages documentation workflow.
 - `.gitignore`: ignored local dependency and virtual environment paths.
 - `.husky/commit-msg`: commit message hook running commitlint.
@@ -169,14 +171,23 @@ configs, nested `AGENTS.md` files, or release automation.
 - `.github/workflows/docs.yml` runs on pushes to `main` and `master`.
 - The workflow installs Zensical with `pip install zensical`.
 - The workflow runs `zensical build --clean` and deploys GitHub Pages.
-- Use Conventional Commits for every commit. Prefer a scope when it
-  adds clarity.
+- Use Conventional Commits for every authored commit, including `docs:`.
+  Choose the type by impact. Use a scope when it clarifies the subject.
+- Write each subject as a standalone changelog and release-note entry.
+  Name the concrete outcome. For docs, say what readers can now do or
+  understand. Prefer `docs: explain how to verify an installation` over
+  `docs: update guide`. Keep motivation and details in the body.
+- Review the subject on its own before committing. Release notes may omit
+  the body and PR description. Use `!` for breaking changes and a
+  `BREAKING CHANGE:` footer for migration details.
 - Never create, edit, or update `CHANGELOG.md` manually.
 - If release automation adds or changes generated files, let the
   tooling own those updates.
 
 ## Conventions
 
+- Amend small related corrections into the relevant current-branch commit
+  when safe instead of adding fixup or cleanup commits.
 - Use small, correct changes that fit the existing project structure.
 - Add formatter types to validation, shortcut expansion, and glob
   mapping together.
